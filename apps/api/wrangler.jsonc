@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vendor-verification",
+  "main": "src/cloudflare.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // The React app is built to ../web/dist and served by this same Worker, so /api and the UI share one origin.
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "vv-jobs" }],
+    "consumers": [{ "queue": "vv-jobs", "max_batch_size": 1, "max_concurrency": 2, "max_retries": 0, "max_batch_timeout": 1 }]
+  },
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "vv-db", "database_id": "c2028bee-372c-4f73-a65f-00da754a7844", "migrations_dir": "../../packages/database/src/migrations" }],
+  // Set after the first deploy (see docs/cloudflare.md): the public URL of this Worker.
+  "vars": { "VV_LITE": "1", "B2_ENDPOINT": "s3.us-east-005.backblazeb2.com", "B2_BUCKET": "vendore-verification", "BETTER_AUTH_URL": "https://vendor-verification.mdsabit.workers.dev", "WEB_ORIGIN": "https://vendor-verification.mdsabit.workers.dev" }
+}

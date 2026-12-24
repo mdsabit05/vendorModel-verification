@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+*.log
+storage/evidence/*
+storage/reports/*
+storage/reference-artifacts/*
+!storage/**/.gitkeep
+.vite
+.data/
+.wrangler/
+.dev.vars
+*.db

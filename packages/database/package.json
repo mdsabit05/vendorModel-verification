@@ -1,0 +1,21 @@
+{
+  "name": "@vv/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx --env-file=../../.env src/migrate.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "@libsql/client": "^0.15.15"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}

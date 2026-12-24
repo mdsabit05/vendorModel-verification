@@ -1,0 +1,19 @@
+{
+  "name": "@vv/engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vv/shared-types": "workspace:*",
+    "@vv/validators": "workspace:*",
+    "ajv": "^8.20.0",
+    "openai": "^7.77.0",
+    "zod": "^4.6.7"
+  }
+}

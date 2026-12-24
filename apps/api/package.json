@@ -1,0 +1,26 @@
+{
+  "name": "@vv/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "dev:worker": "tsx watch --env-file=../../.env src/jobs/worker.ts",
+    "start": "tsx --env-file=../../.env src/index.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@vv/database": "workspace:*",
+    "@vv/engine": "workspace:*",
+    "@vv/shared-types": "workspace:*",
+    "@vv/validators": "workspace:*",
+    "aws4fetch": "^1.0.20",
+    "better-auth": "^1.7.30",
+    "bullmq": "^6.7.15",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.3",
+    "ioredis": "^6.2.0",
+    "zod": "^4.6.7"
+  }
+}

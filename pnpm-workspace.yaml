@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - engine
+  - packages/*
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: set this to true or false
+verifyDepsBeforeRun: false

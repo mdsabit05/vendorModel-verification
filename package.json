@@ -1,0 +1,24 @@
+{
+  "name": "vendor-verification",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @vv/api dev",
+    "dev:worker": "pnpm --filter @vv/api dev:worker",
+    "dev:web": "pnpm --filter @vv/web dev",
+    "db:generate": "pnpm --filter @vv/database generate",
+    "db:migrate": "pnpm --filter @vv/database migrate",
+    "mock-vendor": "tsx scripts/mock-vendor.ts",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vv/engine": "workspace:*",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
